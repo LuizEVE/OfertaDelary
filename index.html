@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Especial - Delary Confecções</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 2rem auto;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ffcc00;
+        }
+
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .info h2 {
+            color: #ffcc00;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .info ul {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .info li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .timer-container {
+            margin: 2rem 0;
+        }
+
+        .timer-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .timer-unit {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            color: #ddd;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #ffcc00, #ff9900);
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .timer {
+                flex-wrap: wrap;
+            }
+            
+            .timer-unit {
+                min-width: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Delary Confecções</div>
+        <h1>OFERTA ESPECIAL DE BLACK FRIDAY</h1>
+        <p class="subtitle">Peças a partir de <span class="highlight">R$ 14,99</span></p>
+        
+        <div class="info">
+            <h2>Detalhes da Oferta</h2>
+            <ul>
+                <li>Oferta exclusiva por apenas 24 horas</li>
+                <li>Início: <span id="data-oferta">15 de dezembro às 00:00</span></li>
+                <li>Descontos de até 70%</li>
+                <li>Variedade de roupas para toda a família</li>
+                <li>Nos encontramos na rua vilobaldo araujo goes Nº28</li>
+            </ul>
+        </div>
+        
+        <div class="timer-container">
+            <p class="timer-title">Início da oferta em:</p>
+            <div class="timer">
+                <div class="timer-unit">
+                    <div class="timer-value" id="days">00</div>
+                    <div class="timer-label">Dias</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-value" id="hours">00</div>
+                    <div class="timer-label">Horas</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-value" id="minutes">00</div>
+                    <div class="timer-label">Minutos</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-value" id="seconds">00</div>
+                    <div class="timer-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn" id="notify-btn">Me avise quando começar</button>
+    </div>
+
+    <script>
+        // Data de início da oferta: 15 de dezembro (data futura)
+        const offerStartDate = new Date();
+        offerStartDate.setDate(offerStartDate.getDate() +8); // Amanhã
+        offerStartDate.setHours(8, 0, 0, 0); // Meia-noite
+        
+        // Atualizar a data exibida na página
+        document.getElementById('data-oferta').textContent = 
+            `${offerStartDate.getDate()} de Novembro às 08:00`;
+        
+        // Elementos DOM
+        const daysElement = document.getElementById('days');
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const notifyBtn = document.getElementById('notify-btn');
+        
+        // Função para atualizar o temporizador inicial
+        function updateInitialTimer() {
+            const now = new Date().getTime();
+            const timeLeft = offerStartDate.getTime() - now;
+            
+            if (timeLeft <= 0) {
+                // A oferta começou - redirecionar para a segunda tela
+                window.location.href = 'oferta-iniciada.html';
+                return;
+            }
+            
+            // Calcular dias, horas, minutos e segundos
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // Atualizar elementos DOM
+            daysElement.textContent = days.toString().padStart(2, '0');
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Event listener para o botão
+        notifyBtn.addEventListener('click', function() {
+            alert('Você será notificado quando a oferta começar!');
+        });
+        
+        // Iniciar o temporizador inicial
+        setInterval(updateInitialTimer, 1000);
+        updateInitialTimer();
+    </script>
+</body>
+</html>

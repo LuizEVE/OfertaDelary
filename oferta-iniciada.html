@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Iniciada - Delary Confecções</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 2rem auto;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ffcc00;
+        }
+
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .info h2 {
+            color: #ffcc00;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .info ul {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .info li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .timer-container {
+            margin: 2rem 0;
+        }
+
+        .timer-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .timer-unit {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            color: #ddd;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #ffcc00, #ff9900);
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .final-timer {
+            background-color: rgba(255, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .explosion-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            flex-direction: column;
+            animation: fadeOut 3s forwards;
+        }
+
+        .explosion-text {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 20px #ff9900;
+            animation: pulse 1s infinite;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 101;
+            text-align: center;
+        }
+
+        .clothes-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .clothing-item {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; display: none; }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(var(--s));
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .timer {
+                flex-wrap: wrap;
+            }
+            
+            .timer-unit {
+                min-width: 70px;
+            }
+            
+            .explosion-text {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animação de explosão que aparece ao carregar a página -->
+    <div class="explosion-animation" id="explosion">
+        <div class="explosion-text">COMEÇOU!</div>
+        <div class="clothes-container" id="clothes-container"></div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <div class="logo">Delary Confecções</div>
+        <h1>OFERTA ESPECIAL DE BLACK FRIDAY</h1>
+        <p class="subtitle">Peças a partir de <span class="highlight">R$ 14,99</span></p>
+        
+        <div class="info">
+            <h2>A OFERTA COMEÇOU!</h2>
+            <ul>
+                <li>Oferta exclusiva por apenas 24 horas</li>
+                <li>Descontos de até 70%</li>
+                <li>Variedade de roupas para toda a família</li>
+                <li>Nos encontramos na rua vilobaldo araujo goes Nº28</li>
+                <li>Não perca essa oportunidade única!</li>
+            </ul>
+        </div>
+        
+        <div class="timer-container">
+            <p class="timer-title">A oferta termina em:</p>
+            <div class="timer final-timer">
+                <div class="timer-unit">
+                    <div class="timer-value" id="final-hours">24</div>
+                    <div class="timer-label">Horas</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-value" id="final-minutes">00</div>
+                    <div class="timer-label">Minutos</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-value" id="final-seconds">00</div>
+                    <div class="timer-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn" id="shop-btn">Confira as Ofertas!</button>
+    </div>
+
+    <script>
+        // Data de início e fim da oferta (24 horas a partir de agora)
+        const offerStartDate = new Date();
+        const offerEndDate = new Date(offerStartDate.getTime() + (24 * 60 * 60 * 1000));
+        
+        // Elementos DOM
+        const finalHours = document.getElementById('final-hours');
+        const finalMinutes = document.getElementById('final-minutes');
+        const finalSeconds = document.getElementById('final-seconds');
+        const shopBtn = document.getElementById('shop-btn');
+        const explosionElement = document.getElementById('explosion');
+        const clothesContainer = document.getElementById('clothes-container');
+        
+        // Símbolos de roupas para a animação
+        const clothesIcons = ['👕', '👖', '👗', '🧥', '👚', '👔', '🩳', '👙', '🧦', '👟', '🧢', '🎩'];
+        
+        // Função para criar a animação de explosão
+        function createExplosionAnimation() {
+            for (let i = 0; i < 50; i++) { // Aumentei para 50 peças
+                const clothingItem = document.createElement('div');
+                clothingItem.className = 'clothing-item';
+                clothingItem.textContent = clothesIcons[Math.floor(Math.random() * clothesIcons.length)];
+                
+                // Posição inicial no centro da tela
+                clothingItem.style.left = '50%';
+                clothingItem.style.top = '50%';
+                
+                // Valores aleatórios para a animação - cobrindo toda a tela
+                const tx = (Math.random() - 0.5) * window.innerWidth * 1.5; // translateX
+                const ty = (Math.random() - 0.5) * window.innerHeight * 1.5; // translateY
+                const r = (Math.random() - 0.5) * 720; // rotate
+                const s = Math.random() * 0.5 + 0.5; // scale
+                
+                clothingItem.style.setProperty('--tx', `${tx}px`);
+                clothingItem.style.setProperty('--ty', `${ty}px`);
+                clothingItem.style.setProperty('--r', `${r}deg`);
+                clothingItem.style.setProperty('--s', `${s}`);
+                
+                clothingItem.style.animation = `explode 2s forwards`;
+                clothingItem.style.animationDelay = `${Math.random() * 0.5}s`;
+                
+                clothesContainer.appendChild(clothingItem);
+            }
+            
+            // Remover a animação após 3 segundos
+            setTimeout(() => {
+                explosionElement.remove();
+            }, 3000);
+        }
+        
+        // Função para atualizar o temporizador final
+        function updateFinalTimer() {
+            const now = new Date().getTime();
+            const timeLeft = offerEndDate.getTime() - now;
+            
+            if (timeLeft <= 0) {
+                // A oferta terminou
+                finalHours.textContent = '00';
+                finalMinutes.textContent = '00';
+                finalSeconds.textContent = '00';
+                
+                // Mostrar mensagem que a oferta acabou
+                document.querySelector('.timer-title').textContent = 'A oferta terminou!';
+                return;
+            }
+            
+            // Calcular horas, minutos e segundos
+            const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // Atualizar elementos DOM
+            finalHours.textContent = hours.toString().padStart(2, '0');
+            finalMinutes.textContent = minutes.toString().padStart(2, '0');
+            finalSeconds.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Event listener para o botão
+        shopBtn.addEventListener('click', function() {
+            alert('Redirecionando para as ofertas...');
+            // Aqui você redirecionaria para a página de ofertas
+        });
+        
+        // Iniciar a animação e o temporizador
+        createExplosionAnimation();
+        setInterval(updateFinalTimer, 1000);
+        updateFinalTimer();
+    </script>
+</body>
+</html>
